@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        color: #080F14;
+        background-color: #FFFFFF;
+    }
+
+    body {
+        @apply text-ink bg-white antialiased;
+    }
+}
+
+@layer utilities {
+    .fade-slide-in {
+        animation: fadeSlideIn 0.35s ease-out both;
+    }
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-slide-in {
+        animation: none;
+    }
+
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
